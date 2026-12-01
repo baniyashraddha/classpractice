@@ -10,7 +10,6 @@ import java.util.Optional;
 public class ProductService {
     private final List<Product> products = new ArrayList<>();
     private int nextId = 112;
-
     private final ProductRepository productRepository;
 
     public ProductService(ProductRepository productRepository) {
@@ -18,7 +17,7 @@ public class ProductService {
     }
 
     public List<Product> getAllProducts() {
-        return products;
+        return productRepository.findAll();
     }
 
     public Product getProductById(int id) {
@@ -34,6 +33,13 @@ public class ProductService {
     public Product addProduct(CreateProductRequest createProductRequest) {
         DigitalProduct dp = DigitalProduct.from(nextId++, createProductRequest);
         return productRepository.save(dp);
+    }
+
+    public Product update(int id, UpdateProductRequest updateProductRequest) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+
+        return productRepository.update(updateProductRequest.applyTo(product));
     }
 
     public List<Product> addGetInheritedProduct() {
@@ -55,6 +61,7 @@ public class ProductService {
         products.add(physicalProduct);
         return this.products;
     }
+
     public void deleteProduct(int id) {
         if (productRepository.findById(id).isEmpty()) {
             throw new ProductNotFoundException(id);
@@ -64,11 +71,12 @@ public class ProductService {
 
     public void applyDiscounts(List<Product> products) {
         products.forEach(product -> {
-            if (product instanceof Discountable)  {
+            if (product instanceof Discountable) {
                 ((Discountable) product).applyDiscount(0.10);
             }
         });
     }
+
     public List<Product> getDiscountedProducts() {
         return products;
     }

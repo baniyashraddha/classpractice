@@ -1,0 +1,35 @@
+@startuml
+abstract class Product {
+- id : Long
+- name : String
+- price : Double
++ getName() : String
++ getPrice() : Double
+{abstract} + getSummary(): String
+}
+class DigitalProduct {
+- downloadUrl : String
+- fileSizeMB : Double
++ getDownloadUrl() : String
++ getSummary(): String
++ applyDiscount(Double rate): void
++ getSummary(): String
+}
+class PhysicalProduct {
+- weightKg : Double
+- dimensions : String
++ getWeightKg() : Double
++ getSummary(): String
++ applyDiscount(Double rate): void
++ getSummary(): String
+}
+interface Discountable {
++ applyDiscount(Double rate): void
++ getDiscountedPrice(): Double
+}
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
+Discountable <|.. DigitalProduct
+Discountable <|.. PhysicalProduct
+
+@enduml

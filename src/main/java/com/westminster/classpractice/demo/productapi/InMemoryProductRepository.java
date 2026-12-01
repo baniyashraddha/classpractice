@@ -1,5 +1,6 @@
 package com.westminster.classpractice.demo.productapi;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -36,6 +37,11 @@ public class InMemoryProductRepository implements ProductRepository {
             product.setId(nextId++);
         products.add(product);
         return product;
+    }
+
+    @Override
+    public Product update(Product product) {
+        return null;
     }
 
     @Override

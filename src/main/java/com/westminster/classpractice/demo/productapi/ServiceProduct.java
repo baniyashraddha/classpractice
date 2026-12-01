@@ -33,12 +33,12 @@ public class ServiceProduct extends Product implements Discountable {
     }
 
     @Override
-    public void applyDiscount(double rate) {
+    public void applyDiscount(Double rate) {
 
     }
 
     @Override
-    public double getDiscountedPrice() {
+    public Double getDiscountedPrice() {
         return discountedPrice;
     }
 }

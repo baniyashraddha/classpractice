@@ -1,9 +1,9 @@
 package com.westminster.classpractice.demo.productapi;
 
 public class PhysicalProduct extends Product implements Discountable{
-    private double weightKg;
+    private Double weightKg;
     private String dimensions;
-    double discountedPrice;
+    Double discountedPrice;
 
     public PhysicalProduct() {
     }
@@ -13,8 +13,8 @@ public class PhysicalProduct extends Product implements Discountable{
             String name,
             int qty,
             boolean inStock,
-            double unitPrice,
-            double weightKg,
+            Double unitPrice,
+            Double weightKg,
             String dimensions) {
 
         super(id, name, qty, inStock, unitPrice);
@@ -22,7 +22,7 @@ public class PhysicalProduct extends Product implements Discountable{
         this.dimensions = dimensions;
     }
 
-    public double getWeightKg() {
+    public Double getWeightKg() {
         return this.weightKg;
     }
     public String getDimensions() {
@@ -36,13 +36,13 @@ public class PhysicalProduct extends Product implements Discountable{
     }
 
     @Override
-    public void applyDiscount(double rate) {
-        double capped = Math.min(rate, 0.20);
+    public void applyDiscount(Double rate) {
+        Double capped = Math.min(rate, 0.20);
         discountedPrice = getUnitPrice() * (1-capped);
     }
 
     @Override
-    public double getDiscountedPrice() {
+    public Double getDiscountedPrice() {
         return discountedPrice;
     }
 }
